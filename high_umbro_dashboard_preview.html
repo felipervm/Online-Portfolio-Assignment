@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High × Umbro — Brand Intelligence Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --cream: #e8e4dc;
+    --muted: #666660;
+    --red: #E24B4A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.38em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 0.88;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+  }
+
+  .title .x {
+    color: var(--muted);
+    font-size: 48px;
+    margin: 0 8px;
+  }
+
+  .header-right {
+    text-align: right;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    line-height: 2.2;
+  }
+
+  .preview-badge {
+    color: var(--red);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  /* KPIs */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+
+  .kpi {
+    background: var(--surface);
+    padding: 22px 18px;
+    position: relative;
+  }
+
+  .kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cream);
+    transition: width 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .kpi.lit::before { width: 100%; }
+  .kpi.alert::before { background: var(--red); }
+
+  .kpi-label {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .kpi-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .kpi.alert .kpi-val { color: var(--red); }
+
+  .kpi-val .pre { font-size: 16px; color: var(--muted); }
+  .kpi-note { font-size: 9px; color: var(--muted); line-height: 1.5; }
+
+  /* SECTION HEAD */
+  .sh {
+    font-size: 9px;
+    letter-spacing: 0.32em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .sh::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* TWO COL */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .panel {
+    background: var(--surface);
+    padding: 24px;
+  }
+
+  /* CAT CHART */
+  .cat-item { margin-bottom: 16px; }
+
+  .cat-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+
+  .cat-name { font-size: 10px; color: var(--cream); }
+  .cat-meta { font-size: 9px; color: var(--muted); }
+  .cat-meta.esg { color: var(--red); }
+
+  .cat-track { height: 2px; background: var(--border); }
+
+  .cat-fill {
+    height: 100%;
+    background: var(--cream);
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .cat-fill.esg { background: var(--red); }
+
+  /* DIST CHART */
+  .dist-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dist-label { font-size: 8px; color: var(--muted); width: 82px; flex-shrink: 0; }
+
+  .dist-bar {
+    flex: 1;
+    height: 22px;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dist-fill {
+    height: 100%;
+    width: 0;
+    background: var(--muted);
+    transition: width 1.5s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .dist-fill.dom { background: var(--cream); }
+
+  .dist-n {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9px;
+    color: var(--bg);
+  }
+
+  .dist-count { font-size: 9px; color: var(--muted); width: 16px; text-align: right; }
+
+  /* INSIGHTS */
+  .insights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+  }
+
+  .insight {
+    background: var(--surface);
+    padding: 22px;
+    border-left: 2px solid transparent;
+  }
+
+  .insight.lit { border-left-color: var(--cream); }
+  .insight.alert { border-left-color: var(--red); }
+
+  .insight-tag {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .insight-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .insight-num.red { color: var(--red); }
+  .insight-num sup { font-size: 16px; color: var(--muted); }
+  .insight-desc { font-size: 10px; color: var(--muted); line-height: 1.75; }
+
+  /* OPORTUNIDADES */
+  .oport-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .oport-card {
+    background: var(--surface);
+    padding: 22px;
+    border-top: 2px solid var(--cream);
+  }
+
+  .oport-num {
+    font-size: 8px;
+    letter-spacing: 0.35em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .oport-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--cream);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+
+  .oport-body {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .oport-action {
+    font-size: 9px;
+    color: var(--cream);
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .oport-action::before { content: '→ '; color: var(--muted); }
+
+  /* LOCKED */
+  .locked {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    padding: 22px;
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .locked-label {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .locked-title {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .locked-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--border);
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+    margin-left: 24px;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .footer-meta {
+    font-size: 8px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    line-height: 2.2;
+  }
+
+  .footer-brand { text-align: right; }
+
+  .footer-brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--cream);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-brand-sub {
+    font-size: 8px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .wrapper { padding: 32px 20px; }
+    .title { font-size: 48px; }
+    .kpi-row { grid-template-columns: repeat(2,1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .insights { grid-template-columns: 1fr; }
+    .oport-grid { grid-template-columns: 1fr; }
+    .header { grid-template-columns: 1fr; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <div class="eyebrow">Brand Intelligence · Raw Data Club · Preview</div>
+      <div class="title">HIGH<span class="x">×</span>UMBRO</div>
+    </div>
+    <div class="header-right">
+      18 produtos · 1 esgotado<br>
+      7 categorias analisadas<br>
+      extração: abril 2026<br>
+      <span class="preview-badge">PRÉVIA — 3 DE 9 INSIGHTS</span>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-row" id="kpiRow">
+    <div class="kpi">
+      <div class="kpi-label">Total Produtos</div>
+      <div class="kpi-val">18</div>
+      <div class="kpi-note">7 categorias no drop</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Ticket Médio Drop</div>
+      <div class="kpi-val"><span class="pre">R$</span>430</div>
+      <div class="kpi-note">vs R$254 catálogo base</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Entry Level</div>
+      <div class="kpi-val"><span class="pre">R$</span>69</div>
+      <div class="kpi-note">Meias Long Socks</div>
+    </div>
+    <div class="kpi alert">
+      <div class="kpi-label">Esgotado</div>
+      <div class="kpi-val">1</div>
+      <div class="kpi-note">Jersey Black · R$539</div>
+    </div>
+  </div>
+
+  <!-- Arquitetura -->
+  <div class="sh">Arquitetura de preço</div>
+  <div class="two-col">
+    <div class="panel">
+      <div class="sh" style="margin-bottom:18px">Ticket médio por categoria</div>
+      <div id="catChart"></div>
+    </div>
+    <div class="panel">
+      <div class="sh" style="margin-bottom:18px">Distribuição de preço</div>
+      <div id="distChart"></div>
+    </div>
+  </div>
+
+  <!-- Insights -->
+  <div class="sh">Insights estratégicos — prévia</div>
+  <div class="insights">
+    <div class="insight alert">
+      <div class="insight-tag">O dado mais relevante</div>
+      <div class="insight-num red">Jersey<sup> ×</sup></div>
+      <div class="insight-desc">o único produto esgotado é o High × Umbro Jersey Black — R$539, exatamente no meio do drop. não foi o mais barato. esgotou o produto que mais representa a collab.</div>
+    </div>
+    <div class="insight lit">
+      <div class="insight-tag">Amplitude de preço</div>
+      <div class="insight-num">15<sup>×</sup></div>
+      <div class="insight-desc">diferença entre a meia (R$69) e a jaqueta (R$1.039). a meia cria a entrada — permite que qualquer pessoa participe do drop. a jaqueta cria o teto aspiracional.</div>
+    </div>
+    <div class="insight lit">
+      <div class="insight-tag">Ticket vs. catálogo base</div>
+      <div class="insight-num">+69<sup>%</sup></div>
+      <div class="insight-desc">ticket médio do drop (R$430) é 69% acima do catálogo padrão (R$254). a collab com a Umbro reposicionou o preço médio da High em quase dois terços.</div>
+    </div>
+  </div>
+
+  <!-- Oportunidades -->
+  <div class="sh">Oportunidades identificadas</div>
+  <div class="oport-grid">
+    <div class="oport-card">
+      <div class="oport-num">Oportunidade 01</div>
+      <div class="oport-title">RESTOCK DO JERSEY COMO DROP</div>
+      <div class="oport-body">o Jersey Black é o único produto esgotado — e é exatamente o mais icônico da collab. existe demanda provada e não existe reposição comunicada. uma reposição tratada como drop limitado captura essa demanda sem diluir o posicionamento.</div>
+      <div class="oport-action">comunicar restock com data e quantidade — a escassez já foi provada pelo esgotamento orgânico</div>
+    </div>
+    <div class="oport-card">
+      <div class="oport-num">Oportunidade 02</div>
+      <div class="oport-title">PREENCHER O GAP R$700–R$999</div>
+      <div class="oport-body">entre o Hoodie (R$699) e a Jaqueta (R$1.039) há R$340 de vácuo no catálogo. quem quer gastar mais que o hoodie mas não alcança a jaqueta não tem para onde ir. esse gap é receita que o drop não captura.</div>
+      <div class="oport-action">um produto nessa faixa criaria uma camada de conversão entre os dois extremos superiores</div>
+    </div>
+    <div class="oport-card">
+      <div class="oport-num">Oportunidade 03</div>
+      <div class="oport-title">FORTALECER A ENTRADA DO DROP</div>
+      <div class="oport-body">a meia a R$69 é o único produto abaixo de R$279 — está sozinha como âncora de entrada. um segundo acessório nessa faixa ampliaria o volume de pessoas que conseguem entrar no drop sem comprometer o posicionamento.</div>
+      <div class="oport-action">2 a 3 acessórios entre R$69–R$149 criariam uma faixa de entrada real para o drop</div>
+    </div>
+  </div>
+
+  <!-- Locked -->
+  <div class="locked">
+    <div>
+      <div class="locked-label">Análise completa disponível</div>
+      <div class="locked-title">+6 insights · análise de naming · comportamento de esgotamento · comparativo com drops anteriores · 2 oportunidades adicionais</div>
+    </div>
+    <div class="locked-count">+6</div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-meta">
+      FONTE: highcompanybr.com · EXTRAÇÃO: ABR 2026<br>
+      DROP: High × Umbro · 18 produtos · 7 categorias<br>
+      METODOLOGIA: web scraping + análise exploratória (Python/pandas)
+    </div>
+    <div class="footer-brand">
+      <div class="footer-brand-name">RAW DATA CLUB</div>
+      <div class="footer-brand-sub">DADOS POR TRÁS DA CULTURA · @RAWDATACLUB.ARCHIVE</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  const cats = [
+    { name: 'Jaqueta Street Unit',        mean: 1039, esg: false },
+    { name: 'Calça Sportpants',           mean: 769,  esg: false },
+    { name: 'Hoodie × Umbro',             mean: 699,  esg: false },
+    { name: 'Jersey × Umbro',             mean: 539,  esg: true  },
+    { name: 'Balaclava',                  mean: 469,  esg: false },
+    { name: 'Shorts / Tight',             mean: 374,  esg: false },
+    { name: 'Acessório / Bag / Scarf',    mean: 296,  esg: false },
+    { name: 'Tee / Longsleeve / Hat',     mean: 279,  esg: false },
+    { name: 'Meia Long Socks',            mean: 69,   esg: false },
+  ];
+  const maxCat = 1039;
+
+  document.getElementById('catChart').innerHTML = cats.map(c => `
+    <div class="cat-item">
+      <div class="cat-top">
+        <span class="cat-name">${c.name}${c.esg ? ' ✕' : ''}</span>
+        <span class="cat-meta ${c.esg ? 'esg' : ''}">R$${c.mean}${c.esg ? ' · esgotado' : ''}</span>
+      </div>
+      <div class="cat-track">
+        <div class="cat-fill ${c.esg ? 'esg' : ''}" data-w="${(c.mean / maxCat * 100).toFixed(1)}"></div>
+      </div>
+    </div>`).join('');
+
+  const dists = [
+    { label: 'até R$99',   val: 1, max: 6 },
+    { label: 'R$200–299',  val: 6, max: 6, cls: 'dom' },
+    { label: 'R$300–499',  val: 4, max: 6 },
+    { label: 'R$500–699',  val: 4, max: 6 },
+    { label: 'R$700–999',  val: 2, max: 6 },
+    { label: 'R$1.000+',   val: 1, max: 6 },
+  ];
+
+  document.getElementById('distChart').innerHTML = dists.map(d => `
+    <div class="dist-item">
+      <div class="dist-label">${d.label}</div>
+      <div class="dist-bar">
+        <div class="dist-fill ${d.cls || ''}" data-w="${Math.max(8, (d.val / d.max * 100)).toFixed(0)}">
+          <span class="dist-n">${d.val}</span>
+        </div>
+      </div>
+      <div class="dist-count">${d.val}</div>
+    </div>`).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('[data-w]').forEach(el => {
+      el.style.width = el.dataset.w + '%';
+    });
+    document.querySelectorAll('.kpi').forEach(el => el.classList.add('lit'));
+  }, 300);
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Felipe Mattos — Data Analyst Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --ink: #1a1814;
+      --muted: #7a7670;
+      --accent: #c84b2f;
+      --accent2: #2563a8;
+      --surface: #edeae3;
+      --border: #d4cfc6;
+      --white: #faf8f4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Instrument Serif', serif;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      padding: 120px 48px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section.full-width {
+      max-width: none;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 40px;
+    }
+
+    /* ── HERO ── */
+    #profile {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    .hero-left {}
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-name {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-role {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero-bio {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink);
+      max-width: 460px;
+      margin-bottom: 40px;
+    }
+
+    .hero-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .hero-contacts a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      transition: color 0.2s;
+    }
+    .hero-contacts a:hover { color: var(--accent); }
+
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateX(6px);
+    }
+
+    .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .stat-val { font-family: 'Instrument Serif', serif; font-size: 40px; color: var(--ink); line-height: 1; }
+    .stat-val span { font-size: 14px; color: var(--accent); }
+
+    /* ── RESUME ── */
+    #resume { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 80px;
+    }
+
+    .resume-sidebar {}
+    .resume-sidebar h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .skill-group { margin-bottom: 28px; }
+    .skill-group-label {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .skill-tag {
+      display: inline-block;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      padding: 3px 9px;
+      margin: 3px 3px 3px 0;
+      color: var(--ink);
+    }
+
+    .resume-main {}
+    .resume-main h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item { margin-bottom: 32px; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .exp-title { font-weight: 500; font-size: 14px; }
+    .exp-date { font-size: 11px; color: var(--muted); }
+    .exp-company { font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--border);
+    }
+
+    .edu-item { margin-bottom: 20px; }
+    .edu-degree { font-weight: 500; font-size: 14px; }
+    .edu-school { font-size: 12px; color: var(--accent); }
+    .edu-date { font-size: 11px; color: var(--muted); }
+
+    /* ── WORK SAMPLES ── */
+    #work {
+      background: var(--ink);
+      color: var(--bg);
+      max-width: none;
+      padding: 120px 48px 80px;
+    }
+
+    #work .section-label { color: #c84b2f; }
+    #work h2 { color: var(--bg); }
+
+    .work-intro {
+      max-width: 600px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #a09c95;
+      margin-bottom: 60px;
+    }
+
+    .work-card {
+      background: #252220;
+      border: 1px solid #3a3632;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+
+    .work-card-header {
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid #3a3632;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .work-card-title {
+      font-family: 'Instrument Serif', serif;
+      font-size: 26px;
+      color: var(--bg);
+      margin-bottom: 6px;
+    }
+
+    .work-card-sub { font-size: 12px; color: #a09c95; }
+
+    .work-badge {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .work-card-body { padding: 28px 32px; }
+
+    .work-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .work-tag {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      background: #1a1814;
+      border: 1px solid #3a3632;
+      color: #a09c95;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #a09c95;
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .work-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: #3a3632;
+      border: 1px solid #3a3632;
+      margin-bottom: 24px;
+    }
+
+    .work-kpi {
+      background: #252220;
+      padding: 16px 20px;
+    }
+
+    .work-kpi-label { font-size: 10px; color: #6a6660; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .work-kpi-val { font-family: 'Instrument Serif', serif; font-size: 28px; color: var(--bg); }
+    .work-kpi-note { font-size: 10px; color: #6a6660; margin-top: 2px; }
+
+    .dashboard-preview {
+      border: 1px solid #3a3632;
+      overflow: hidden;
+      height: 420px;
+      position: relative;
+    }
+
+    .dashboard-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(transparent, #252220);
+      display: flex;
+      align-items: flex-end;
+      padding: 16px 20px;
+    }
+
+    .preview-label { font-size: 10px; color: #6a6660; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ── EDUCATION ── */
+    #education { border-top: 1px solid var(--border); }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .edu-block h3 {
+      font-family: 'Instrument Serif', serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-item {
+      border: 1px solid var(--border);
+      padding: 20px 24px;
+      margin-bottom: 12px;
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+    .cert-item:hover { border-color: var(--accent); }
+    .cert-item-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+    .cert-item-inst { font-size: 12px; color: var(--accent); }
+    .cert-item-date { font-size: 11px; color: var(--muted); }
+    .cert-status {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1px solid;
+      margin-top: 6px;
+    }
+    .cert-status.in-progress { border-color: var(--accent2); color: var(--accent2); }
+    .cert-status.complete { border-color: #2a7a2a; color: #2a7a2a; }
+
+    .award-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .award-medal {
+      font-family: 'Instrument Serif', serif;
+      font-size: 32px;
+      line-height: 1;
+      min-width: 48px;
+    }
+    .award-title { font-size: 14px; font-weight: 500; }
+    .award-org { font-size: 12px; color: var(--accent); }
+    .award-year { font-size: 11px; color: var(--muted); }
+
+    .transcript-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .transcript-note strong { color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: #6a6660;
+      text-align: center;
+      padding: 40px 48px;
+      font-size: 12px;
+      border-top: 1px solid #2a2520;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section, #work, #education { padding: 80px 20px 60px; }
+      #profile { grid-template-columns: 1fr; gap: 40px; }
+      .resume-grid { grid-template-columns: 1fr; gap: 40px; }
+      .edu-grid { grid-template-columns: 1fr; gap: 40px; }
+      .work-kpis { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#profile" class="nav-logo">FM.</a>
+    <ul class="nav-links">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#work">Work Samples</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </nav>
+
+  <!-- ① PROFILE / BIO -->
+  <section id="profile">
+    <div class="hero-left fade-in">
+      <div class="hero-tag">Data Analyst · Computer Programming &amp; Analysis</div>
+      <h1 class="hero-name">Felipe<br /><em>Mattos</em></h1>
+      <p class="hero-role">Data Analyst &nbsp;·&nbsp; Toronto, ON</p>
+      <p class="hero-bio">
+        I build end-to-end analytical pipelines — from raw data collection through exploratory analysis, 
+        modeling, and dashboard delivery — and I care deeply about translating what the data says into 
+        something a non-technical audience can actually act on.<br /><br />
+        Currently completing a <strong>Computer Programming and Analysis</strong> diploma at George Brown College 
+        while running <strong>Raw Data Club</strong>, an independent data practice where I publish brand intelligence 
+        reports that real founders read and respond to. My technical foundation in Python and SQL is 
+        complemented by over a year of precision analytical work at TransPerfect, evaluating AI model 
+        outputs against complex technical standards.<br /><br />
+        I am drawn to problems that sit at the intersection of behavioral data, product systems, and 
+        strategic storytelling — especially in fast-moving, live-service environments.
+      </p>
+      <div class="hero-contacts">
+        <a href="mailto:felipervm22@gmail.com">felipervm22@gmail.com</a>
+        <a href="tel:+16475582825">+1 (647) 558-2825</a>
+        <a href="https://www.linkedin.com/in/felipemattos" target="_blank">linkedin.com/in/felipemattos</a>
+      </div>
+    </div>
+
+    <div class="hero-right fade-in" style="transition-delay: 0.15s">
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Current Program</div>
+          <div style="font-size:13px; margin-top:4px; color: var(--muted)">Computer Programming<br/>& Analysis · GBC</div>
+        </div>
+        <div class="stat-val">2027<span>grad</span></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Core Languages</div>
+          <div style="font-size:13px; margin-top:4px; color: var(--muted)">Python · SQL · JavaScript</div>
+        </div>
+        <div class="stat-val">3<span>lang</span></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Independent Projects</div>
+          <div style="font-size:13px; margin-top:4px; color: var(--muted)">Raw Data Club — Live</div>
+        </div>
+        <div class="stat-val">∞<span></span></div>
+      </div>
+      <div class="stat-card">
+        <div>
+          <div class="stat-label">Languages Spoken</div>
+          <div style="font-size:13px; margin-top:4px; color: var(--muted)">Portuguese (native) · English (advanced)</div>
+        </div>
+        <div class="stat-val">2<span>lang</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② RESUME -->
+  <section id="resume">
+    <div class="section-label">Section 02</div>
+    <h2>Skills &amp; Experience</h2>
+    <div class="resume-grid fade-in">
+
+      <!-- SIDEBAR -->
+      <div class="resume-sidebar">
+        <h3>Technical Skills</h3>
+        <div class="skill-group">
+          <div class="skill-group-label">Languages & Analysis</div>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">NumPy</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Excel</span>
+          <span class="skill-tag">Matplotlib</span>
+          <span class="skill-tag">Seaborn</span>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Data Engineering</div>
+          <span class="skill-tag">Web Scraping</span>
+          <span class="skill-tag">ETL Pipelines</span>
+          <span class="skill-tag">Data Cleaning</span>
+          <span class="skill-tag">Validation</span>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Visualization</div>
+          <span class="skill-tag">HTML/CSS/JS Dashboards</span>
+          <span class="skill-tag">Looker (familiar)</span>
+          <span class="skill-tag">Seaborn</span>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Workflow</div>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">Jupyter Notebook</span>
+          <span class="skill-tag">Reproducible Research</span>
+        </div>
+
+        <h3 style="margin-top: 32px;">Languages</h3>
+        <div class="skill-group">
+          <div class="skill-group-label">Native</div>
+          <span class="skill-tag">Portuguese</span>
+        </div>
+        <div class="skill-group">
+          <div class="skill-group-label">Advanced</div>
+          <span class="skill-tag">English</span>
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="resume-main">
+        <h3>Professional Experience</h3>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Founder &amp; Data Analyst</span>
+            <span class="exp-date">Jan 2026 – Present</span>
+          </div>
+          <div class="exp-company">Raw Data Club · Toronto, ON</div>
+          <ul class="exp-bullets">
+            <li>Designed full analytical pipelines from web scraping through cleaning, exploratory analysis, and publication — managing the full lifecycle independently across concurrent projects</li>
+            <li>Performed behavioral and market analysis on Brazilian brand product catalogs, identifying pricing patterns via clustering and segment-level breakdowns</li>
+            <li>Built interactive HTML/CSS/JS dashboards to communicate findings to non-technical audiences with emphasis on clarity and actionability</li>
+            <li>Published reports generating direct engagement from the founders and teams of analyzed brands, validating findings with real stakeholders</li>
+            <li>Documented all workflows in Git and Jupyter Notebooks to ensure full reproducibility</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Data Annotator</span>
+            <span class="exp-date">Jul 2024 – Sep 2025</span>
+          </div>
+          <div class="exp-company">TransPerfect (Remote) · Toronto, ON</div>
+          <ul class="exp-bullets">
+            <li>Performed data analysis and quality validation for AI and LLM development projects, evaluating model outputs against complex technical guidelines</li>
+            <li>Worked across multiple concurrent workstreams with international remote teams, consistently meeting delivery deadlines</li>
+            <li>Provided structured written feedback on model behavior to support continuous process improvement</li>
+            <li>Maintained consistent quality standards across high-volume evaluation cycles, developing systematic approaches to catch edge cases</li>
+            <li>Documented recurring failure patterns and proposed evaluation criteria improvements collaboratively</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title">Digital Communications Volunteer</span>
+            <span class="exp-date">Jul – Sep 2024</span>
+          </div>
+          <div class="exp-company">UNICEF Guinea-Bissau</div>
+          <ul class="exp-bullets">
+            <li>Supported digital campaigns on Child-Centered Climate Action within a UN operational environment</li>
+            <li>Developed content and engagement strategies for non-technical, multilingual audiences</li>
+            <li>Produced written and visual materials that translated complex policy topics into accessible public messaging</li>
+            <li>Coordinated with program officers to ensure content aligned with UNICEF's organizational standards</li>
+          </ul>
+        </div>
+
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="edu-degree">Computer Programming and Analysis</div>
+          <div class="edu-school">George Brown College · Toronto, ON, Canada</div>
+          <div class="edu-date">Jan 2025 – Apr 2027 (In Progress)</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">High School Diploma</div>
+          <div class="edu-school">Colégio Militar do Rio de Janeiro · Brazil</div>
+          <div class="edu-date">2022</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ③ WORK SAMPLES -->
+  <div id="work" style="padding: 120px 48px 80px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div class="section-label">Section 03</div>
+      <h2 style="color: #f5f2ec;">Work Samples</h2>
+      <p class="work-intro">
+        The following is a live preview of a brand intelligence report produced through Raw Data Club —
+        an independent analytical project I run to sharpen my pipeline and storytelling skills on real data.
+        Each report is built from scratch: web scraped, cleaned, analyzed in Python, and delivered as an 
+        interactive dashboard. All workflows are documented and reproducible via Git.
+      </p>
+
+      <div class="work-card fade-in">
+        <div class="work-card-header">
+          <div>
+            <div class="work-card-title">High × Umbro — Brand Intelligence Report</div>
+            <div class="work-card-sub">Raw Data Club · Pricing &amp; Behavioral Analysis · 2026</div>
+          </div>
+          <div class="work-badge">Preview — 3 of 9 Insights</div>
+        </div>
+        <div class="work-card-body">
+          <div class="work-tags">
+            <span class="work-tag">Python</span>
+            <span class="work-tag">Pandas</span>
+            <span class="work-tag">Web Scraping</span>
+            <span class="work-tag">Clustering Analysis</span>
+            <span class="work-tag">HTML/CSS/JS Dashboard</span>
+            <span class="work-tag">Pricing Strategy</span>
+          </div>
+          <p class="work-desc">
+            Full competitive and pricing analysis of the High × Umbro streetwear collaboration drop. 
+            Scraped 18 SKUs across 7 categories, calculated average ticket vs. base catalog, identified 
+            sell-out risk, and produced strategic recommendations for the brand team. 
+            This preview exposes 3 of the 9 insights in the full report — the kind of deliverable 
+            sent directly to brand founders for decision-making.
+          </p>
+          <div class="work-kpis">
+            <div class="work-kpi">
+              <div class="work-kpi-label">Total Products</div>
+              <div class="work-kpi-val">18</div>
+              <div class="work-kpi-note">7 categories in drop</div>
+            </div>
+            <div class="work-kpi">
+              <div class="work-kpi-label">Avg. Ticket (Drop)</div>
+              <div class="work-kpi-val">R$430</div>
+              <div class="work-kpi-note">vs R$254 base catalog</div>
+            </div>
+            <div class="work-kpi">
+              <div class="work-kpi-label">Entry Price</div>
+              <div class="work-kpi-val">R$69</div>
+              <div class="work-kpi-note">Long Socks</div>
+            </div>
+            <div class="work-kpi">
+              <div class="work-kpi-label">Sold Out</div>
+              <div class="work-kpi-val" style="color: #c84b2f;">1</div>
+              <div class="work-kpi-note">Jersey Black · R$539</div>
+            </div>
+          </div>
+          <div class="dashboard-preview">
+            <iframe src="high_umbro_dashboard_preview.html" title="High × Umbro Dashboard Preview" scrolling="no"></iframe>
+            <div class="preview-overlay">
+              <span class="preview-label">Live dashboard preview — High × Umbro Brand Intelligence · Raw Data Club</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ EDUCATION & ACKNOWLEDGEMENTS -->
+  <section id="education">
+    <div class="section-label">Section 04</div>
+    <h2>Education &amp; Acknowledgements</h2>
+
+    <div class="edu-grid fade-in">
+      <!-- CERTIFICATES / DIPLOMAS -->
+      <div class="edu-block">
+        <h3>Certificates &amp; Diplomas</h3>
+
+        <div class="cert-item">
+          <div class="cert-item-title">Computer Programming and Analysis</div>
+          <div class="cert-item-inst">George Brown College · Toronto, ON, Canada</div>
+          <div class="cert-item-date">January 2025 – April 2027</div>
+          <div><span class="cert-status in-progress">In Progress</span></div>
+        </div>
+
+        <div class="cert-item">
+          <div class="cert-item-title">High School Diploma</div>
+          <div class="cert-item-inst">Colégio Militar do Rio de Janeiro · Brazil</div>
+          <div class="cert-item-date">Completed 2022</div>
+          <div><span class="cert-status complete">Completed</span></div>
+        </div>
+      </div>
+
+      <!-- ACADEMIC AWARDS -->
+      <div class="edu-block">
+        <h3>Academic Awards</h3>
+
+        <div class="award-item">
+          <div class="award-medal">🥈</div>
+          <div>
+            <div class="award-title">Silver Medal</div>
+            <div class="award-org">Brazilian Public Schools Mathematics Olympiad</div>
+            <div class="award-year">2017</div>
+          </div>
+        </div>
+
+        <div class="award-item">
+          <div class="award-medal">🥉</div>
+          <div>
+            <div class="award-title">Bronze Medal</div>
+            <div class="award-org">Brazilian Public Schools Mathematics Olympiad</div>
+            <div class="award-year">2016</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRANSCRIPT NOTE -->
+    <div class="transcript-note fade-in">
+      <strong>Academic Transcripts:</strong> Official and unofficial transcripts from George Brown College 
+      (Computer Programming and Analysis, in progress) are available upon request. 
+      Transcripts from Colégio Militar do Rio de Janeiro (High School Diploma, 2022) are also available. 
+      Please contact <a href="mailto:felipervm22@gmail.com" style="color: var(--accent2);">felipervm22@gmail.com</a> to request copies.
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Felipe Mattos · Data Analyst · Toronto, ON &nbsp;·&nbsp; <a href="mailto:felipervm22@gmail.com">felipervm22@gmail.com</a> &nbsp;·&nbsp; <a href="tel:+16475582825">+1 (647) 558-2825</a></p>
+    <p style="margin-top: 8px; font-size: 11px;">Built for George Brown College — Computer Programming and Analysis · Portfolio Assignment 2026</p>
+  </footer>
+
+  <script>
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Trigger hero on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('#profile .fade-in').forEach(el => {
+        el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>
